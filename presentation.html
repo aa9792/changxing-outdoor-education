@@ -35,6 +35,8 @@ dialog{background:#fffaf1;color:var(--ink);border:none;border-radius:10px;width:
 .steps{margin:24px 0}.steps .cell>img{height:171px}.steps+.insight{padding-top:15px}
 .six .cell>img{height:162px}.six{margin:20px 0}.six .cell h3{margin-top:6px}.six .cell p{font-size:24px}
 .mapMain{margin:10px 0 7px}.mapHead h2{font-size:53px}.detail{gap:8px}.qr svg{display:none}
+.media[data-route="rail"]{height:314px}
+.media[data-route="rail"] :is(video,img){object-position:center 78%}
 #locomotive{position:absolute;left:4.5%;top:12px;transform:translate(-50%,-50%);z-index:2;pointer-events:none;font-size:27px;transition:left .8s ease-in-out;color:white;background:var(--red);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 3px #fffcf4}
 .five{position:relative}.five:after{content:"";position:absolute;left:0;top:178px;height:6px;width:100%;background:var(--tea);transform-origin:left;animation:grow 2.4s linear both}
 .engine{position:absolute;left:calc(100% - 55px);top:128px;display:grid;place-items:center;color:white;background:var(--tea);border-radius:50%;height:55px;width:55px;font-size:39px;animation:ride 2.4s linear both;z-index:1}
@@ -195,7 +197,7 @@ function routeShow(i,auto){
  clearTimeout(cycle);cycle=null;route=i;
  const [name,title,key,s,d]=routes[i];
  $('#trail').innerHTML='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="12"/><path class="trail" d="'+d+'" pathLength="1" fill="none" stroke="#db4020" stroke-width="7" stroke-linecap="round"/><circle fill="#c02d0e" stroke="white" stroke-width="4" r="12"><animateMotion dur="1.5s" fill="freeze" path="'+d+'"/></circle>';
- $('.detail').innerHTML='<div class="media">'+media(key)+'</div><h3>'+title+'</h3><p>'+s+'</p>';
+ $('.detail').innerHTML='<div class="media" data-route="'+key+'">'+media(key)+'</div><h3>'+title+'</h3><p>'+s+'</p>';
  const v=$('.detail video');if(v)v.onended=()=>{v.replaceWith(Object.assign(new Image(),{src:A[key]}))};
  if(auto&&i<5)cycle=setTimeout(()=>routeShow(i+1,true),12000);
  $('.routeTabs').innerHTML=routes.map(([n],j)=>'<button class="'+(i===j?'on':'')+'" onclick="routeShow('+j+',false)">'+count(j+1)+' '+n+'</button>').join('')+ico(cycle?'pause':'play',cycle?'暫停路線巡覽':'啟動路線巡覽','routeToggle()')
