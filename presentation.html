@@ -41,6 +41,7 @@ dialog{background:#fffaf1;color:var(--ink);border:none;border-radius:10px;width:
 @keyframes ride{from{left:0}to{left:calc(100% - 55px)}}
 @media(max-aspect-ratio:1/1){body{background:#f8f4eb}#stage{box-shadow:0 6px 30px #082c361f}}
 .photo:has(+.lead) img{object-position:18% center}
+.poster.farewell{background-image:url(assets/presentation/qidu-wave.png)}
 #site-back {
  position: absolute;
  top: 47px;
@@ -187,7 +188,7 @@ function render(){
  case 9:return scene('<h2>六個年級，一條課程軌道</h2><div class="grid six">'+grades.map(([en,title,key,s],i)=>cell(i,'<p>'+'一二三四五六'[i]+'年級</p>'+img(key)+'<b>'+en+'</b><h3>'+title+'</h3><p>'+s+'</p>')).join('')+'</div><div class="slogan">'+icons['train-track']+' <strong>TRACKS</strong>　六年裡，孩子要走向哪裡？</div>');
  case 10:return scene('<h2>剛才，你也走過了這五站。</h2><div class="grid five">'+phases.map(([en,title,s],i)=>cell(i,'<div class="letter">'+en[0]+'</div><b>'+en+'</b><h3>'+title+'</h3><p>'+s+'</p>')).join('')+'</div><div class="slogan">'+icons['train-front']+' <strong>TRAIN</strong>　每一趟，孩子如何學習？</div>');
  case 11:return '<button class="board" title="放大課程架構圖" onclick="zoom(\'board\')">'+img('board','TRACKS 課程軌道與 TRAIN 五站式場域探究教學法')+'</button>';
- case 12:return '<div class="poster"></div><div class="closing"><div class="kicker">從七堵出發</div><h2>下一站，<em>交給孩子。</em></h2><p>讓每一次出發，都成為學習。</p></div><a class="qr" href="'+base+'" target="_blank" rel="noopener">'+img('qr','長興國小戶外教育網站 QR Code')+'長興國小戶外教育 '+icons['arrow-up-right']+'</a><button class="back" onclick="move(-1)">'+icons['arrow-left']+' 回看課程架構</button>'
+ case 12:return '<div class="poster farewell" role="img" aria-label="七堵車站月台上，三位穿著長興國小黃紫運動服的孩子回頭微笑，向大家揮手道別。"></div><div class="closing"><div class="kicker">從七堵出發</div><h2>下一站，<em>交給孩子。</em></h2><p>讓每一次出發，都成為學習。</p></div><a class="qr" href="'+base+'" target="_blank" rel="noopener">'+img('qr','長興國小戶外教育網站 QR Code')+'長興國小戶外教育 '+icons['arrow-up-right']+'</a><button class="back" onclick="move(-1)">'+icons['arrow-left']+' 回看課程架構</button>'
  }}
 function ask(i){choice=i;document.querySelectorAll('.choice button').forEach((b,k)=>b.classList.toggle('selected',i===k));$('#task').textContent=['延伸任務　跟同伴比較背小包和帶大行李的旅客，找出流程不同的地方。','延伸任務　指著現場照片裡的標示，向同伴說明你判斷的依據。','跟身旁的人說說，你想先問哪一句？'][i<0?2:i]}
 function routeShow(i,auto){
